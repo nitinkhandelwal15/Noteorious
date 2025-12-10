@@ -39,6 +39,7 @@ public class PublicController {
         userService.saveNewUser(user);
     }
 
+
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody User user) {
         try{
