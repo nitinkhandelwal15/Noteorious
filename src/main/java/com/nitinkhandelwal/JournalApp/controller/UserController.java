@@ -37,7 +37,6 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-
     @DeleteMapping
     public ResponseEntity<?> deleteUserById(){
 
@@ -58,7 +57,5 @@ public class UserController {
         return new ResponseEntity<>("hi "+authentication.getName()+greeting,HttpStatus.OK);
     }
 
-
-
-
+    
 }

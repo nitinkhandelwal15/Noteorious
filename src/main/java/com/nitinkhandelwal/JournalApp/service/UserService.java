@@ -1,8 +1,9 @@
 package com.nitinkhandelwal.JournalApp.service;
 
+import lombok.extern.slf4j.Slf4j;
+import com.nitinkhandelwal.JournalApp.controller.JournalEntryController;
 import com.nitinkhandelwal.JournalApp.entity.User;
 import com.nitinkhandelwal.JournalApp.repository.UserRepository;
-import lombok.extern.slf4j.Slf4j;
 import org.bson.types.ObjectId;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,59 +17,53 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-@Slf4j
 @Service
+@Slf4j
 public class UserService {
-
     @Autowired
     private UserRepository userRepository;
 
-    private static final PasswordEncoder passwordEncoder=new BCryptPasswordEncoder();
-    private static final Logger logger = LoggerFactory.getLogger(UserService.class);
+    private static final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-
-    public boolean saveNewUser(User user){
+    public boolean saveNewUser(User user) {
         try {
             user.setPassword(passwordEncoder.encode(user.getPassword()));
             user.setRoles(Arrays.asList("USER"));
             userRepository.save(user);
             return true;
-        } catch (Exception e){
-            log.error("hahahahah");
-            log.warn("hahahahah");
-            log.info("hahahahah");
-            log.trace("hahahahah");
-            log.debug("hahahahah");
+        } catch (Exception e) {
+            log.error("hahahhahhahahahah");
+            log.warn("hahahhahhahahahah");
+            log.info("hahahhahhahahahah");
+            log.debug("hahahhahhahahahah");
+            log.trace("hahahhahhahahahah");
             return false;
         }
-
     }
 
-    public void saveAdmin(User user){
+    public void saveAdmin(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.setRoles(Arrays.asList("USER","ADMIN"));
+        user.setRoles(Arrays.asList("USER", "ADMIN"));
         userRepository.save(user);
     }
 
-
-    public void saveUser(User user){
+    public void saveUser(User user) {
         userRepository.save(user);
     }
 
-    public List<User> getAll(){
+    public List<User> getAll() {
         return userRepository.findAll();
     }
 
-    public Optional<User> findById(ObjectId id){
+    public Optional<User> findById(ObjectId id) {
         return userRepository.findById(id);
     }
 
-    public void deleteById(ObjectId id){
+    public void deleteById(ObjectId id) {
         userRepository.deleteById(id);
     }
 
-    public User findByUserName(String userName){
+    public User findByUserName(String userName) {
         return userRepository.findByUserName(userName);
     }
-
 }

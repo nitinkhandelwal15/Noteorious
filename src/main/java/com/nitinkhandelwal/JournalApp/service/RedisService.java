@@ -12,28 +12,30 @@ import java.util.concurrent.TimeUnit;
 @Service
 @Slf4j
 public class RedisService {
+
     @Autowired
     private RedisTemplate redisTemplate;
 
-    public <T> T get(String key, Class<T> entityClass){
+    public <T> T get(String key, Class<T> entityClass) {
         try {
             Object o = redisTemplate.opsForValue().get(key);
             ObjectMapper mapper = new ObjectMapper();
-            return mapper.readValue(o.toString(),entityClass);
-        } catch (Exception e){
-            log.error("Exception ",e);
+            return mapper.readValue(o.toString(), entityClass);
+        } catch (Exception e) {
+            log.error("Exception ", e);
             return null;
         }
     }
 
-    public void set(String key, Object o, Long ttl){
+    public void set(String key, Object o, Long ttl) {
         try {
             ObjectMapper objectMapper = new ObjectMapper();
             String jsonValue = objectMapper.writeValueAsString(o);
-            redisTemplate.opsForValue().set(key,jsonValue ,ttl, TimeUnit.SECONDS);
-        } catch (Exception e){
-            log.error("Exception ",e);
+            redisTemplate.opsForValue().set(key, jsonValue, ttl, TimeUnit.SECONDS);
+        } catch (Exception e) {
+            log.error("Exception ", e);
         }
     }
+
 
 }
